@@ -31,6 +31,7 @@ May 2026. Ask-AI buttons, an MCP server and an llms.txt file: small changes that
 
 ### More
 
+- Dec 2026: [Now we will all build](https://www.niemanlab.org/2026/12/now-we-will-all-build/) (Nieman Lab)
 - Oct 2026: [Vibe coding show and tell: October 2026](https://www.youtube.com/watch?v=w8A3RQeyhFk) (Video)
 - Sep 2026: [How do you know when AI is wrong?](https://www.hackshackers.com/how-do-you-know-when-ai-is-wrong-lessons-from-our-ai-x-investigative-journalism-forum/)
 - Aug 2026: [Vibe coding show and tell: August 2026](https://www.youtube.com/watch?v=h15hOrYfViw) (Video)
