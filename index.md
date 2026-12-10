@@ -16,6 +16,10 @@ Before all that, I spent 12 years at The Associated Press, most of them reportin
 
 ## Writing and talks
 
+### [Now we will all build](https://www.niemanlab.org/2026/12/now-we-will-all-build/)
+
+December 2026. My prediction for 2027: Journalists at small newsrooms, building their own tools with AI, will be the main drivers of news innovation.
+
 ### [People are asking AI who to vote for. We built a way for newsroom voter guides to answer](https://www.hackshackers.com/voter-guide-commons/)
 
 October 2026. A pilot that lets AI chatbots quote newsroom voter guides in their own words, name the newsroom and link back.
@@ -23,18 +27,12 @@ October 2026. A pilot that lets AI chatbots quote newsroom voter guides in their
 - [Visit Voter Guide Commons](https://voterguidecommons.org/)
 - [Watch the demo](https://www.youtube.com/watch?v=HysnaowkILU)
 
-### [How we made our site more readable for AI agents and how you can too](https://www.hackshackers.com/how-we-made-our-site-more-readable-for-ai-agents-and-how-you-can-too/)
-
-May 2026. Ask-AI buttons, an MCP server and an llms.txt file: small changes that open the archive to agents, with no platform migration required. The server is at hackshackers.com/mcp.
-
-- [See the llms.txt](https://www.hackshackers.com/llms.txt)
-
 ### More
 
-- Dec 2026: [Now we will all build](https://www.niemanlab.org/2026/12/now-we-will-all-build/) (Nieman Lab)
 - Oct 2026: [Vibe coding show and tell: October 2026](https://www.youtube.com/watch?v=w8A3RQeyhFk) (Video)
 - Sep 2026: [How do you know when AI is wrong?](https://www.hackshackers.com/how-do-you-know-when-ai-is-wrong-lessons-from-our-ai-x-investigative-journalism-forum/)
 - Aug 2026: [Vibe coding show and tell: August 2026](https://www.youtube.com/watch?v=h15hOrYfViw) (Video)
+- May 2026: [How we made our site more readable for AI agents and how you can too](https://www.hackshackers.com/how-we-made-our-site-more-readable-for-ai-agents-and-how-you-can-too/). [See the llms.txt](https://www.hackshackers.com/llms.txt)
 - May 2026: [Computers finally work the way I dreamed they would](https://www.hackshackers.com/computers-finally-work-the-way-i-dreamed-they-would-but-theyre-keeping-me-up-at-night/)
 - Apr 2026: [The Content Management System is dead. Long live the Context Management System.](https://www.hackshackers.com/cms-is-dead-long-live-the-context-management-system/). [See the demo](https://nyc-mayor-context-demo-2026.hackshackers.com/)
 - Mar 2026: [Vibe coding show and tell: March 2026](https://www.youtube.com/watch?v=QGHmg7c05Ho) (Video)
