@@ -448,6 +448,14 @@ h1 {
     margin-bottom: 32px;
 }
 
+.contact-pitch p {
+    text-wrap: pretty;
+}
+
+.contact-pitch p + p {
+    margin-top: 1em;
+}
+
 .contact-links {
     display: flex;
     gap: 16px;
