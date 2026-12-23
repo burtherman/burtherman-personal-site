@@ -53,7 +53,7 @@ I help organizations figure out what to do with AI, and then build it with them.
 
 Most of my work is with newsrooms and nonprofits, but the questions are similar everywhere: what's worth trying, what to trust and how to get started. You don't need to know how to code.
 
-- Email: <burtherman@gmail.com>
+- Email: <contact@burtherman.com>
 - LinkedIn: <https://linkedin.com/in/burtherman>
 
 ---

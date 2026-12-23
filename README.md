@@ -31,7 +31,7 @@ Built with clean, modern HTML/CSS:
 
 ## Contact
 
-- Email: burtherman@gmail.com
+- Email: contact@burtherman.com
 - LinkedIn: [linkedin.com/in/burtherman](https://linkedin.com/in/burtherman)
 
 ---
