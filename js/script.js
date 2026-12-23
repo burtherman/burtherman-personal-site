@@ -1,15 +1,21 @@
-// Google Analytics bootstrap — lives here (not inline) so the CSP can
-// exclude 'unsafe-inline' from script-src
-window.dataLayer = window.dataLayer || [];
-function gtag() { dataLayer.push(arguments); }
-gtag('js', new Date());
-gtag('config', 'G-2WK2XFD3ZD');
-
 // Set copyright year
 document.addEventListener('DOMContentLoaded', () => {
     const yearElement = document.getElementById('copyright-year');
     if (yearElement) {
         yearElement.textContent = new Date().getFullYear();
+    }
+
+    // Next up: drop events that have ended, and the section once it is empty
+    const nextUp = document.querySelector('.next-up');
+    if (nextUp) {
+        nextUp.querySelectorAll('[data-until]').forEach((item) => {
+            if (Date.now() >= Date.parse(item.dataset.until)) {
+                item.remove();
+            }
+        });
+        if (!nextUp.querySelector('[data-until]')) {
+            nextUp.remove();
+        }
     }
 
     // Passport stamp: each page load shows the next one. The HTML carries the

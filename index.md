@@ -14,6 +14,11 @@ I also co-founded Storify in 2010 — a platform for curating social media into 
 
 Before all that, I spent 12 years at The Associated Press, most of them reporting from Korea, Moscow, Central Asia and Berlin. Stories I wrote and the passport I carried are at [Datelines](https://datelines.burtherman.com). I was a JSK fellow at Stanford, where I earned my bachelor's and master's degrees and served as editor-in-chief of The Stanford Daily.
 
+## Next up
+
+- Feb. 26, 2027: [AI x Audio Journalism Forum](https://luma.com/ai-audio-journalism-forum-2027) (NPR, Washington)
+- May 5-6, 2027: [AI x Journalism Summit](https://luma.com/hh-aijournalismsummit-2027) (Baltimore)
+
 ## Writing and talks
 
 ### [Now we will all build](https://www.niemanlab.org/2026/12/now-we-will-all-build/)
@@ -29,13 +34,14 @@ October 2026. A pilot that lets AI chatbots quote newsroom voter guides in their
 
 ### More
 
-- Oct 2026: [Vibe coding show and tell: October 2026](https://www.youtube.com/watch?v=w8A3RQeyhFk) (Video)
+- Dec 2026: [Vibe coding show and tell: front pages, birds and a 3D campus](https://www.youtube.com/watch?v=NnoK8pwvbiA) (Video)
+- Oct 2026: [Vibe coding show and tell: a voter guide, LA speed cameras and my passport stamps](https://www.youtube.com/watch?v=w8A3RQeyhFk) (Video)
 - Sep 2026: [How do you know when AI is wrong?](https://www.hackshackers.com/how-do-you-know-when-ai-is-wrong-lessons-from-our-ai-x-investigative-journalism-forum/)
-- Aug 2026: [Vibe coding show and tell: August 2026](https://www.youtube.com/watch?v=h15hOrYfViw) (Video)
+- Aug 2026: [Vibe coding show and tell: traffic cameras, building permits and a camera that makes music](https://www.youtube.com/watch?v=h15hOrYfViw) (Video)
 - May 2026: [How we made our site more readable for AI agents and how you can too](https://www.hackshackers.com/how-we-made-our-site-more-readable-for-ai-agents-and-how-you-can-too/). [See the llms.txt](https://www.hackshackers.com/llms.txt)
 - May 2026: [Computers finally work the way I dreamed they would](https://www.hackshackers.com/computers-finally-work-the-way-i-dreamed-they-would-but-theyre-keeping-me-up-at-night/)
 - Apr 2026: [The Content Management System is dead. Long live the Context Management System.](https://www.hackshackers.com/cms-is-dead-long-live-the-context-management-system/). [See the demo](https://nyc-mayor-context-demo-2026.hackshackers.com/)
-- Mar 2026: [Vibe coding show and tell: March 2026](https://www.youtube.com/watch?v=QGHmg7c05Ho) (Video)
+- Mar 2026: [Vibe coding show and tell: a commute planner, a homemade Discord and this website](https://www.youtube.com/watch?v=QGHmg7c05Ho) (Video)
 - Dec 2025: [Forget Google Zero, we need to talk about People Zero](https://www.niemanlab.org/2025/12/forget-google-zero-we-need-to-talk-about-people-zero/) (Nieman Lab)
 - Oct 2025: [AI Real Talk: How publishers can survive the AI age](https://www.youtube.com/watch?v=o32zU2VXdMc) (Video)
 - May 2025: [AI, journalism and society at this moment in history](https://www.hackshackers.com/ai-journalism-and-society-at-this-moment-in-history/)

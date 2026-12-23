@@ -9,7 +9,7 @@ Personal website for Burt Herman — static single-page site at burtherman.com, 
 - **HTML/CSS/JS**: Vanilla, no frameworks, no build step
 - **Hosting**: GitHub Pages from the `main` branch
 - **Fonts**: Self-hosted iA Writer Quattro + iA Writer Mono (variable WOFF2 with TTF fallback, SIL OFL licensed — `fonts/LICENSE.md` must travel with the files). Regenerate with `fonttools ttLib.woff2 compress <file>.ttf` if the TTFs ever change.
-- **Analytics**: Google Analytics (gtag.js, `G-2WK2XFD3ZD`)
+- **Analytics**: Cloudflare Web Analytics only, injected by Cloudflare. Google Analytics was removed in December 2026 (unused, and nearly half the page weight); don't re-add it
 
 ## File Structure
 
@@ -19,12 +19,13 @@ Personal website for Burt Herman — static single-page site at burtherman.com, 
 ├── 404.html            # Custom not-found page (GitHub Pages serves for any unmatched URL)
 ├── css/style.css       # All styles
 ├── js/
-│   ├── script.js       # GA bootstrap + <dialog> modal + mobile-header-bar + copyright year + passport stamp rotation + invaders trigger
+│   ├── script.js       # "Next up" expiry + <dialog> modal + mobile-header-bar + copyright year + passport stamp rotation + invaders trigger
 │   └── invaders.js     # Space Invaders easter egg (self-contained)
 ├── fonts/              # iA Writer Quattro/Mono variable WOFF2 + TTF fallback + SIL OFL license
 ├── images/             # Profile photos (profile-4.jpg is the active portrait; the site loads the 384px copy, profile-4-384.jpg) + favicon.svg (pixel alien) + og-card.png (1200×630 social card) + stamps/ (passport stamps for the bio)
 ├── index.md            # Markdown copy of the page for AI agents — generated, don't hand-edit
 ├── llms.txt            # Pointer file for AI agents (hand-written)
+├── robots.txt, sitemap.xml  # One-page sitemap for search engines
 ├── tools/make_md.py    # Regenerates index.md from index.html
 ├── .nojekyll           # Makes GitHub Pages serve .md files as-is — do not delete
 ├── CNAME               # Custom domain config — do not delete
@@ -57,7 +58,8 @@ Tokens in `:root` at the top of `css/style.css`:
 - **Hero**: a masthead. Red kicker rule (`header::before`, the same mark as the social card), then the H1 name and tagline (`Co-founder, Hacks/Hackers`) on the left with a 128px profile photo on the right. The portrait faces left, so it goes on the right to look into the text. The masthead row and `.bio-short` both run the full column width, so the photo, the bio text and the section hairlines share one right edge; don't give either a narrower `max-width`. The short bio opens with a wire-style dateline (`.dateline`, `Brooklyn, N.Y. —`), which is where the location lives on the page, then the Full Bio modal trigger
 - **Datelines** (datelines.burtherman.com, AP stories and the passport) is personal, not a project: its link is the second paragraph of the short bio and stays there permanently. It is also linked from the AP paragraph of the full bio. A real stamp from the passport (`.passport-stamp`, files in `images/stamps/`, ink lifted off the Datelines scans and tinted `--accent`) floats right beside that paragraph and links to its record there. Each page load shows the next of six (list in `js/script.js`, position in `localStorage`); Incheon is in the HTML as the first and the fallback. One stamp at a time, no transition between them, no added rotation: any tilt is the original's
 - **Section labels**: every `<h2>` on the page (`.writing-heading`) is a small mono-caps label with a hairline running to the column edge, so the piece titles are the largest type in each section. The first `.writing-featured` after a label drops its own top border, and the last one in a section drops its bottom border, so no two hairlines sit back to back
-- **Writing and talks** (the heading; the list mixes written pieces and videos): up to two stacked featured pieces (bordered blocks with kicker/title/dek/CTA; adjacent blocks share one hairline via the `.writing-featured + .writing-featured` rule) + archive list (`<ol class="writing-list">` with rows laid out as `date | title | source` via CSS grid). Rows from the current and previous year stay visible; older rows live in a second `<ol class="writing-list">` inside `<details class="writing-more">`. Its `<summary>` says only `Earlier`, with no year range or count, so nothing needs updating when rows move. Video rows use `Video` as the source, not the host. Hacks/Hackers pieces carry no source label, on rows or on featured pieces (the masthead already says it); only outside publications and `Video` get one
+- **Next up** (`.next-up`): upcoming events, soonest first, as `.writing-item` rows (`date | event | place`). Each `<li>` has a `data-until` time, the midnight after the event ends with its UTC offset; `js/script.js` removes rows once it passes and the whole section when none are left. Delete expired rows from the HTML when you next edit, since `index.md` and visitors without JS still show them
+- **Writing and talks** (the heading; the list mixes written pieces and videos): up to two stacked featured pieces (bordered blocks with kicker/title/dek/CTA; adjacent blocks share one hairline via the `.writing-featured + .writing-featured` rule) + archive list (`<ol class="writing-list">` with rows laid out as `date | title | source` via CSS grid). Rows from the current and previous year stay visible; older rows live in a second `<ol class="writing-list">` inside `<details class="writing-more">`. Its `<summary>` says only `Earlier`, with no year range or count, so nothing needs updating when rows move. Video rows use `Video` as the source, not the host. Show and tell titles name two or three things that were demoed, not the month. Hacks/Hackers pieces carry no source label, on rows or on featured pieces (the masthead already says it); only outside publications and `Video` get one
 - **Projects**: no section at the moment. It was dropped in November 2026 because its only entry, Voter Guide Commons, repeated the top featured piece. To bring it back, add a `<section class="section writing">` after Writing and talks with an `<h2 class="writing-heading">` and one `.writing-featured` block per project (same markup as a featured piece, with who it is for in `.source`)
 - **Work with me**: two short paragraphs, kept broad on purpose (any organization, no client or event names), then Email/LinkedIn SVG buttons
 - **Footer**: copyright and a `Markdown` link to `index.md`, on one line, mono small-caps (location lives in the bio dateline, don't repeat it). Right-aligned at 930px and under so it clears the alien button
@@ -137,7 +139,7 @@ These are the lessons from the April 2026 redesign — re-introducing them would
 python3 tools/make_md.py > index.md
 ```
 
-The script reads the page's own markup (`.bio-short`, `.writing-featured`, `.writing-item`, the bio modal, the contact section), so new rows need no extra work. If those class names change, update the script. Edit `llms.txt` by hand only when the linked sites change. `.nojekyll` must stay: without it GitHub Pages turns `.md` files into HTML pages.
+The script reads the page's own markup (`.bio-short`, `.next-up`, `.writing-featured`, `.writing-item`, the bio modal, the contact section), so new rows need no extra work. If those class names change, update the script. Edit `llms.txt` by hand only when the linked sites change. `.nojekyll` must stay: without it GitHub Pages turns `.md` files into HTML pages.
 
 ## SEO & Meta
 
@@ -151,4 +153,4 @@ Content-Security-Policy is declared via `<meta>` in each HTML file. Self-hosted 
 
 Cloudflare Web Analytics is on for the zone and Cloudflare injects its beacon into every page, so `script-src` in both files allows `https://static.cloudflareinsights.com`. The beacon reports to the site's own `/cdn-cgi/rum`, which `connect-src 'self'` covers.
 
-`script-src` carries no `'unsafe-inline'`: **inline `<script>` blocks and `onclick=`-style attributes are blocked** — all JS must live in external files (the GA bootstrap is in `js/script.js`). `index.html`'s `style-src` also has no `'unsafe-inline'`, so no `style=""` attributes there either (JS styling via CSSOM, e.g. `el.style.x = …`, is fine and is what `invaders.js` uses). The JSON-LD block is a data block, not a script, so CSP doesn't apply to it. Cache-busting: bump the `?v=` query on `style.css`, `script.js`, and `invaders.js` together when shipping changes.
+`script-src` carries no `'unsafe-inline'`: **inline `<script>` blocks and `onclick=`-style attributes are blocked** — all JS must live in external files. `index.html`'s `style-src` also has no `'unsafe-inline'`, so no `style=""` attributes there either (JS styling via CSSOM, e.g. `el.style.x = …`, is fine and is what `invaders.js` uses). The JSON-LD block is a data block, not a script, so CSP doesn't apply to it. Cache-busting: bump the `?v=` query on `style.css`, `script.js`, and `invaders.js` together when shipping changes.

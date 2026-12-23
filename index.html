@@ -5,9 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="Content-Security-Policy"
-        content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://static.cloudflareinsights.com; style-src 'self'; font-src 'self'; img-src 'self' data: https://burtherman.com; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com;">
-    <link rel="dns-prefetch" href="https://www.google-analytics.com">
-    <link rel="dns-prefetch" href="https://www.googletagmanager.com">
+        content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; font-src 'self'; img-src 'self' data: https://burtherman.com; connect-src 'self';">
     <link rel="preload" href="fonts/iAWriterQuattroV.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/iAWriterMonoV.woff2" as="font" type="font/woff2" crossorigin>
     <title>Burt Herman — Co-founder, Hacks/Hackers</title>
@@ -44,9 +42,6 @@
         content="Journalist turned builder. Co-founder of Hacks/Hackers, working with newsrooms on AI and journalism. Former Associated Press correspondent and bureau chief.">
     <meta name="twitter:image" content="https://burtherman.com/images/og-card.png">
 
-    <!-- Google tag (gtag.js) — bootstrap lives in js/script.js so CSP can stay free of 'unsafe-inline' -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-2WK2XFD3ZD"></script>
-
     <!-- Structured Data -->
     <script type="application/ld+json">
     {
@@ -76,7 +71,9 @@
         ],
         "sameAs": [
             "https://linkedin.com/in/burtherman",
-            "https://hackshackers.com"
+            "https://hackshackers.com",
+            "https://datelines.burtherman.com",
+            "https://www.niemanlab.org/author/bherman/"
         ],
         "knowsAbout": [
             "Journalism",
@@ -88,7 +85,7 @@
     }
     </script>
 
-    <link rel="stylesheet" href="css/style.css?v=20261223d">
+    <link rel="stylesheet" href="css/style.css?v=20261223e">
 </head>
 
 <body>
@@ -142,6 +139,27 @@
                     Bio</button>
             </div>
 
+            <!-- js/script.js hides each row once its data-until time passes, and the section when none are left -->
+            <section class="section writing next-up" aria-labelledby="next-up-heading">
+                <h2 id="next-up-heading" class="writing-heading">Next up</h2>
+                <ol class="writing-list">
+                    <li class="writing-item" data-until="2027-02-27T00:00:00-05:00">
+                        <a href="https://luma.com/ai-audio-journalism-forum-2027" target="_blank" rel="noopener noreferrer">
+                            <time class="writing-date" datetime="2027-02-26">Feb. 26</time>
+                            <span class="writing-title">AI x Audio Journalism Forum</span>
+                            <span class="writing-source">NPR, Washington</span>
+                        </a>
+                    </li>
+                    <li class="writing-item" data-until="2027-05-07T00:00:00-04:00">
+                        <a href="https://luma.com/hh-aijournalismsummit-2027" target="_blank" rel="noopener noreferrer">
+                            <time class="writing-date" datetime="2027-05-05">May 5-6</time>
+                            <span class="writing-title">AI x Journalism Summit</span>
+                            <span class="writing-source">Baltimore</span>
+                        </a>
+                    </li>
+                </ol>
+            </section>
+
             <section class="section writing" aria-labelledby="recent-content-heading">
                 <h2 id="recent-content-heading" class="writing-heading">Writing and talks</h2>
 
@@ -181,9 +199,16 @@
 
                 <ol class="writing-list" aria-label="Writing and talks from 2025 and 2026">
                     <li class="writing-item">
+                        <a href="https://www.youtube.com/watch?v=NnoK8pwvbiA" target="_blank" rel="noopener noreferrer">
+                            <time class="writing-date" datetime="2026-12">Dec 2026</time>
+                            <span class="writing-title">Vibe coding show and tell: front pages, birds and a 3D campus</span>
+                            <span class="writing-source">Video</span>
+                        </a>
+                    </li>
+                    <li class="writing-item">
                         <a href="https://www.youtube.com/watch?v=w8A3RQeyhFk" target="_blank" rel="noopener noreferrer">
                             <time class="writing-date" datetime="2026-10">Oct 2026</time>
-                            <span class="writing-title">Vibe coding show and tell: October 2026</span>
+                            <span class="writing-title">Vibe coding show and tell: a voter guide, LA speed cameras and my passport stamps</span>
                             <span class="writing-source">Video</span>
                         </a>
                     </li>
@@ -197,7 +222,7 @@
                     <li class="writing-item">
                         <a href="https://www.youtube.com/watch?v=h15hOrYfViw" target="_blank" rel="noopener noreferrer">
                             <time class="writing-date" datetime="2026-08">Aug 2026</time>
-                            <span class="writing-title">Vibe coding show and tell: August 2026</span>
+                            <span class="writing-title">Vibe coding show and tell: traffic cameras, building permits and a camera that makes music</span>
                             <span class="writing-source">Video</span>
                         </a>
                     </li>
@@ -229,7 +254,7 @@
                     <li class="writing-item">
                         <a href="https://www.youtube.com/watch?v=QGHmg7c05Ho" target="_blank" rel="noopener noreferrer">
                             <time class="writing-date" datetime="2026-03">Mar 2026</time>
-                            <span class="writing-title">Vibe coding show and tell: March 2026</span>
+                            <span class="writing-title">Vibe coding show and tell: a commute planner, a homemade Discord and this website</span>
                             <span class="writing-source">Video</span>
                         </a>
                     </li>
@@ -419,8 +444,8 @@
         </svg>
     </button>
 
-    <script src="js/script.js?v=20261223d"></script>
-    <script src="js/invaders.js?v=20261223d"></script>
+    <script src="js/script.js?v=20261223e"></script>
+    <script src="js/invaders.js?v=20261223e"></script>
 </body>
 
 </html>
