@@ -12,6 +12,34 @@ document.addEventListener('DOMContentLoaded', () => {
         yearElement.textContent = new Date().getFullYear();
     }
 
+    // Passport stamp: each page load shows the next one. The HTML carries the
+    // first (Incheon), which is also what visitors without JS or storage get
+    const stamps = [
+        null,
+        { file: 'moscow', record: '36-03', alt: 'Russia, departed Moscow Sheremetyevo Airport, January 16, 2004' },
+        { file: 'bahrain', record: '18-07', alt: 'Kingdom of Bahrain, entered at Bahrain International Airport, April 27, 2003' },
+        { file: 'fotekhobod', record: '35-06', alt: 'Republic of Tajikistan, departed by road at Fotekhobod, May 22, 2004' },
+        { file: 'almaty', record: '51-04', alt: 'Republic of Kazakhstan, entered at Almaty, September 7, 2003' },
+        { file: 'termez', record: '67-05', alt: 'Uzbekistan, departed at Termez, November 25, 2001' }
+    ];
+    const stampLink = document.querySelector('.passport-stamp');
+    if (stampLink) {
+        let index = 0;
+        try {
+            index = (parseInt(localStorage.getItem('passportStamp'), 10) || 0) % stamps.length;
+            localStorage.setItem('passportStamp', String((index + 1) % stamps.length));
+        } catch (e) {
+            // Storage blocked: keep the first stamp
+        }
+        const stamp = stamps[index];
+        if (stamp) {
+            const img = stampLink.querySelector('img');
+            img.src = `images/stamps/${stamp.file}.webp`;
+            img.alt = `Passport stamp: ${stamp.alt}`;
+            stampLink.href = `https://datelines.burtherman.com/#book/${parseInt(stamp.record, 10)}?sel=${stamp.record}`;
+        }
+    }
+
     // Bio modal — native <dialog> handles focus trapping, ESC, and inerting
     // the background; we only manage aria-expanded and page scroll
     const modal = document.getElementById('bioModal');

@@ -299,8 +299,40 @@ h1 {
     text-wrap: pretty;
 }
 
-.bio-short p + p {
+.bio-short p + p,
+.passport-stamp + p {
     margin-top: 1em;
+}
+
+/* Real stamp from the Datelines passport, beside the paragraph that links there.
+   Its right edge lines up with the portrait above */
+.passport-stamp {
+    float: right;
+    width: 128px;
+    margin: 4px 0 8px 28px;
+    opacity: 0.85;
+    transition: opacity 0.2s ease;
+}
+
+.passport-stamp:hover,
+.passport-stamp:focus-visible {
+    opacity: 1;
+}
+
+.passport-stamp img {
+    display: block;
+    width: 100%;
+    /* Fixed box, so the text wraps the same whichever stamp is showing */
+    height: auto;
+    aspect-ratio: 280 / 211;
+    object-fit: contain;
+}
+
+/* Keep the Full Bio button below the stamp */
+.bio-short::after {
+    content: '';
+    display: block;
+    clear: both;
 }
 
 /* Shared Button Style */
@@ -563,6 +595,11 @@ footer a:hover {
     .contact-pitch {
         font-size: 1rem;
         line-height: 1.6;
+    }
+
+    .passport-stamp {
+        width: 96px;
+        margin-left: 16px;
     }
 
     .modal-content {
