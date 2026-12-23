@@ -18,6 +18,15 @@ modal = re.search(r'<h2 id="modal-title">.*?</h2>(.*?)</div>\s*</dialog>', s, re
 for p in re.findall(r'<p>(.*?)</p>', modal, re.S):
     out.append(md_inline(p) + '\n')
 
+# Upcoming events: full dates, since this file can't hide them once they pass
+nxt = re.search(r'<section class="section writing next-up".*?</section>', s, re.S)
+if nxt:
+    s = s.replace(nxt.group(0), '')
+    out.append('## Next up\n')
+    for u, y, d, t, w in re.findall(r'<a\s+href="([^"]+)"[^>]*>\s*<time[^>]*datetime="(\d{4})[^"]*">(.*?)</time>\s*<span class="writing-title">(.*?)</span>\s*<span class="writing-source">(.*?)</span>', nxt.group(0), re.S):
+        out.append(f'- {clean(d)}, {y}: [{clean(t)}]({u}) ({clean(w)})')
+    out.append('')
+
 out.append('## Writing and talks\n')
 for art in re.findall(r'<article class="writing-featured">(.*?)</article>', s, re.S):
     date = clean(re.search(r'<time[^>]*>(.*?)</time>', art).group(1))

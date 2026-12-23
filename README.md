@@ -22,7 +22,6 @@ Built with clean, modern HTML/CSS:
 - Dark editorial theme with masthead-red accent
 - Smooth animations and interactions
 - SEO optimized with structured data
-- Google Analytics integration
 
 ## Links
 

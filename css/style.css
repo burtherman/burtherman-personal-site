@@ -947,6 +947,15 @@ footer a:hover {
     border-top: 1px solid var(--border);
 }
 
+/* A list straight under a section label uses the label's hairline instead */
+.writing-heading:has(+ .writing-list) {
+    margin-bottom: 8px;
+}
+
+.writing-heading + .writing-list > .writing-item:first-child {
+    border-top: none;
+}
+
 .writing-item > a {
     display: grid;
     grid-template-columns: 5.25rem 1fr auto;
