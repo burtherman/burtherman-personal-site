@@ -322,7 +322,10 @@ h1 {
 .passport-stamp img {
     display: block;
     width: 100%;
+    /* Fixed box, so the text wraps the same whichever stamp is showing */
     height: auto;
+    aspect-ratio: 280 / 211;
+    object-fit: contain;
 }
 
 /* Keep the Full Bio button below the stamp */
