@@ -62,6 +62,10 @@ Tokens in `:root` at the top of `css/style.css`:
 - **Work with me**: two short paragraphs, kept broad on purpose (any organization, no client or event names), then Email/LinkedIn SVG buttons
 - **Footer**: copyright and a `Markdown` link to `index.md`, on one line, mono small-caps (location lives in the bio dateline, don't repeat it). Right-aligned at 930px and under so it clears the alien button
 
+## 404 page
+
+`404.html` is written as a newspaper correction on purpose: a `Correction · 404` kicker, `We regret the error.` as the H1 and a short deadpan correction with the `Brooklyn, N.Y. —` dateline. Keep that voice; don't swap in generic "page not found" copy. It is left-aligned in the 780px column with the red kicker rule, like the masthead. Its styles are inline in the file, apart from the tokens and `.dateline` from `css/style.css`.
+
 ## Easter Egg: Space Invaders
 
 Bottom-left alien button (`#startInvaders` with `title="Play Space Invaders"`; fixed on wide screens, parked beside the footer at 930px and under so it never covers text) or the Konami code (↑↑↓↓←→←→BA, handled in `js/script.js`). Game is self-contained in `js/invaders.js`.
