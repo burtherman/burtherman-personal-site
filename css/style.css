@@ -591,11 +591,6 @@ footer a:hover {
         display: none;
     }
 
-    /* The alien button sits bottom-left; keep the copyright clear of it */
-    footer {
-        text-align: right;
-    }
-
     /* Taller tap target without moving the line */
     footer a {
         display: inline-block;
@@ -928,7 +923,6 @@ footer a:hover {
     color: var(--text-muted);
     letter-spacing: 0.04em;
     white-space: nowrap;
-    opacity: 0.75;
 }
 
 .writing-title {
@@ -961,7 +955,6 @@ footer a:hover {
     letter-spacing: 0.12em;
     color: var(--text-muted);
     white-space: nowrap;
-    opacity: 0.8;
 }
 
 /* Phone overrides for the writing index. These sit after the base rules
@@ -994,12 +987,10 @@ footer a:hover {
     .writing-source {
         order: -1;
         color: var(--accent);
-        opacity: 0.9;
     }
 
     .writing-date {
         order: 1;
-        opacity: 0.65;
     }
 }
 
@@ -1126,4 +1117,21 @@ button:focus:not(:focus-visible) {
 .invader-trigger:hover svg {
     animation: none;
     fill: var(--accent);
+}
+
+/* Without a side margin wide enough for the alien, a fixed button covers the
+   text. Park it at the end of the page, across from the copyright.
+   930px = the 780px column plus room for the button on both sides */
+@media (max-width: 930px) {
+    body {
+        position: relative;
+    }
+
+    .invader-trigger {
+        position: absolute;
+    }
+
+    footer {
+        text-align: right;
+    }
 }

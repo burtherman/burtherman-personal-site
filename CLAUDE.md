@@ -22,7 +22,7 @@ Personal website for Burt Herman — static single-page site at burtherman.com, 
 │   ├── script.js       # GA bootstrap + <dialog> modal + mobile-header-bar + copyright year + invaders trigger
 │   └── invaders.js     # Space Invaders easter egg (self-contained)
 ├── fonts/              # iA Writer Quattro/Mono variable WOFF2 + TTF fallback + SIL OFL license
-├── images/             # Profile photos (profile-4.jpg is the active hero) + favicon.svg (pixel alien) + og-card.png (1200×630 social card)
+├── images/             # Profile photos (profile-4.jpg is the active portrait; the site loads the 384px copy, profile-4-384.jpg) + favicon.svg (pixel alien) + og-card.png (1200×630 social card)
 ├── index.md            # Markdown copy of the page for AI agents — generated, don't hand-edit
 ├── llms.txt            # Pointer file for AI agents (hand-written)
 ├── tools/make_md.py    # Regenerates index.md from index.html
@@ -60,14 +60,14 @@ Tokens in `:root` at the top of `css/style.css`:
 - **Writing and talks** (the heading; the list mixes written pieces and videos): up to two stacked featured pieces (bordered blocks with kicker/title/dek/CTA; adjacent blocks share one hairline via the `.writing-featured + .writing-featured` rule) + archive list (`<ol class="writing-list">` with rows laid out as `date | title | source` via CSS grid). Rows from the current and previous year stay visible; older rows live in a second `<ol class="writing-list">` inside `<details class="writing-more">`. Its `<summary>` says only `Earlier`, with no year range or count, so nothing needs updating when rows move. Video rows use `Video` as the source, not the host. Hacks/Hackers pieces carry no source label, on rows or on featured pieces (the masthead already says it); only outside publications and `Video` get one
 - **Projects**: no section at the moment. It was dropped in November 2026 because its only entry, Voter Guide Commons, repeated the top featured piece. To bring it back, add a `<section class="section writing">` after Writing and talks with an `<h2 class="writing-heading">` and one `.writing-featured` block per project (same markup as a featured piece, with who it is for in `.source`)
 - **Work with me**: contact CTA section with Email/LinkedIn SVG buttons
-- **Footer**: copyright and a `Markdown` link to `index.md`, on one line, mono small-caps (location lives in the bio dateline, don't repeat it). Right-aligned under 768px so it clears the alien button
+- **Footer**: copyright and a `Markdown` link to `index.md`, on one line, mono small-caps (location lives in the bio dateline, don't repeat it). Right-aligned at 930px and under so it clears the alien button
 
 ## Easter Egg: Space Invaders
 
-Bottom-left alien button (`#startInvaders` with `title="Play Space Invaders"`) or the Konami code (↑↑↓↓←→←→BA, handled in `js/script.js`). Game is self-contained in `js/invaders.js`.
+Bottom-left alien button (`#startInvaders` with `title="Play Space Invaders"`; fixed on wide screens, parked beside the footer at 930px and under so it never covers text) or the Konami code (↑↑↓↓←→←→BA, handled in `js/script.js`). Game is self-contained in `js/invaders.js`.
 - **Desktop**: arrow keys to move, space to shoot, ESC/Q to quit
 - **Mobile**: drag to move, tap to shoot
-- Enemies are a pixelated mosaic of `images/profile-4.jpg`
+- Enemies are a pixelated mosaic of `images/profile-4-384.jpg`
 - Can also shoot DOM elements (selector: `h1, h2, h3, p, img, a, button:not(#startInvaders), .writing-featured, .writing-item`); wiping every element off the page awards a one-time `SITE DESTROYED +1000` bonus
 - A UFO mystery ship (masthead-red pixel saucer, warbling siren) crosses the top every 12–20s; shooting it awards a random 50/100/150/300 bonus shown as a floating score popup
 - 3 lives with 1.5s of blinking invulnerability after a hit; reserve bows drawn bottom-left. An invader physically reaching the player is still instant game over
@@ -86,7 +86,7 @@ python3 -m http.server 8765
 # fonts/LICENSE.md (SIL OFL 1.1 for iA Writer)
 ```
 
-Responsive breakpoint: **768px** (mobile layout engages; writing archive goes single-column). The only 600px breakpoint lives in `404.html`'s inline styles. No 900px breakpoint since the bento grid was removed.
+Responsive breakpoint: **768px** (mobile layout engages; writing archive goes single-column). The only 600px breakpoint lives in `404.html`'s inline styles. One extra breakpoint at **930px** only moves the alien button and right-aligns the footer.
 
 ## Common Tasks
 
@@ -108,7 +108,7 @@ Responsive breakpoint: **768px** (mobile layout engages; writing archive goes si
 
 **Updating bio**: short bio around line 120 in `index.html`; full bio in the modal below. The modal is a native `<dialog>` (`#bioModal`) opened with `showModal()` in `js/script.js` — focus trapping, ESC, and background inerting come free from the browser; don't re-add manual focus-trap code.
 
-**Changing profile photo**: update references in `index.html` (hero `<img>`, JPEG fallback favicon, apple-touch-icon, preload, `og:image`, `twitter:image`, JSON-LD `image`), `404.html` (JPEG fallback favicon), and `js/invaders.js` (game sprite). All paths must agree. The primary favicon (`images/favicon.svg`, the pixel alien) doesn't change with the photo.
+**Changing profile photo**: make a 384px square copy of the new portrait and use it everywhere except JSON-LD `image`, which keeps the full-size file. The game loads its sprite on every page view, so it must share the hero's file or visitors download two photos. Update references in `index.html` (hero `<img>`, JPEG fallback favicon, apple-touch-icon, preload, JSON-LD `image`), `404.html` (JPEG fallback favicon), and `js/invaders.js` (game sprite). All the 384px paths must agree. The primary favicon (`images/favicon.svg`, the pixel alien) doesn't change with the photo.
 
 **Modifying the game**: `js/invaders.js` is self-contained. Event listeners are cleaned up on `stop()`.
 
