@@ -49,9 +49,11 @@ October 2026. A pilot that lets AI chatbots quote newsroom voter guides in their
 
 ## Work with me
 
-Available for consulting, speaking and workshops on AI, journalism and the future of trusted media.
+I help organizations figure out what to do with AI, and then build it with them. I speak, facilitate events, run ideation sprints and hands-on workshops and coach teams through making their first tools.
 
-- Email: <burtherman@gmail.com>
+Most of my work is with newsrooms and nonprofits, but the questions are similar everywhere: what's worth trying, what to trust and how to get started. You don't need to know how to code.
+
+- Email: <contact@burtherman.com>
 - LinkedIn: <https://linkedin.com/in/burtherman>
 
 ---

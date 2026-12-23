@@ -44,8 +44,9 @@ out += rows
 out.append('')
 
 out.append('## Work with me\n')
-pitch = re.search(r'<div class="contact-pitch">\s*<p>(.*?)</p>', s, re.S).group(1)
-out.append(md_inline(pitch) + '\n')
+pitch = re.search(r'<div class="contact-pitch">(.*?)</div>', s, re.S).group(1)
+for p in re.findall(r'<p>(.*?)</p>', pitch, re.S):
+    out.append(md_inline(p) + '\n')
 mail = re.search(r'href="mailto:([^"?]+)', s).group(1)
 li = re.search(r'href="(https://linkedin\.com/[^"]+)"', s).group(1)
 out.append(f'- Email: <{mail}>')
